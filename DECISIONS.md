@@ -31,3 +31,9 @@ Copy the template below for each new entry.
 - **Choice:** Official split. Develop on dev; test loads only with `allow_test=True`.
 - **Why:** Comparable with published results, no tuning on test. A method limited to train codes would miss those unseen ones, so we need the full ICD-10 code list.
 - **Revisit if:** Leakage matters: no shared ids or near duplicates (>0.9), but some source articles span splits (15 train/dev, 21 train/test, 4 dev/test).
+
+## 2026-12-14 — M1b: TREC 2021 is dev, 2022 is held out (draft — Sahil to review)
+
+- **Choice:** All tuning on 2021; 2022 loads only with `allow_test=True`.
+- **Why:** The later year gives an unseen test set over the same corpus; no topic overlap (max cosine 0.34).
+- **Watch:** 2022 has fewer eligible labels (11% vs 16%), so thresholds tuned on 2021 may not transfer.

@@ -35,6 +35,14 @@ Two tasks:
 - **Reports:** [exploratory data analysis](reports/m1_codiesp_eda.md) (quotes short snippets of the
   corpus).
 
+### TREC Clinical Trials 2021/2022
+
+- **Source:** [trec-cds.org](http://www.trec-cds.org/) (corpus, topics) and NIST (qrels), mostly
+  through [ir_datasets](https://ir-datasets.com/clinicaltrials.html). Download: 1.8 GB.
+- **Run:** `python scripts/download_trec.py`, `python scripts/prepare_trec.py`, then
+  `python scripts/eda_trec.py`. `load_trec(2022)` is locked unless `allow_test=True`.
+- **Report:** [exploratory data analysis](reports/m1_trec_eda.md).
+
 ## Results
 
 See [RESULTS.md](RESULTS.md).
@@ -45,7 +53,7 @@ Coming in M6.
 
 ## Setup
 
-Requires Python 3.11. In PowerShell, from the repo root:
+Requires Python 3.11 or newer (CI runs 3.11). In PowerShell, from the repo root:
 
 ```powershell
 py -3.11 -m venv .venv
