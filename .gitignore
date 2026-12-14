@@ -1,0 +1,29 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints
+
+# Data and caches (leading slash: must not match src/authlens/data/)
+/data/**
+!/data/**/
+!/data/**/.gitkeep
+/cache/*
+!/cache/.gitkeep
+
+# Artifacts
+*.parquet
+mlruns/
+*.safetensors
+*.bin
+*.gguf

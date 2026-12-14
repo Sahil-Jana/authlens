@@ -1,0 +1,13 @@
+seed: 42
+
+# Relative paths are resolved against the repo root.
+paths:
+  data_raw: data/raw
+  data_interim: data/interim
+  data_processed: data/processed
+  cache: cache
+
+# Provider model IDs. These get retired often; check the provider's model list if a call 404s.
+models:
+  gemini: gemini-3.5-flash-lite
+  groq: openai/gpt-oss-20b
