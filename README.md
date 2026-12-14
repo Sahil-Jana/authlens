@@ -13,9 +13,27 @@ Two tasks:
 
 | Dataset | Used for | License |
 |---|---|---|
-| CodiEsp | ICD-10 extraction and coding | to verify in M1 |
+| CodiEsp | ICD-10 extraction and coding | CC-BY 4.0 |
 | TREC Clinical Trials 2021/2022 | Criteria matching | to verify in M1 |
 | MTSamples | Clinical text samples | to verify in M1 |
+
+### CodiEsp
+
+- **Record:** [zenodo.org/records/3837305](https://zenodo.org/records/3837305), "CodiEsp corpus: gold
+  standard Spanish clinical cases coded in ICD10 (CIE10) - eHealth CLEF2020"
+- **Version:** 1.4 (2020-05-21), DOI
+  [10.5281/zenodo.3837305](https://doi.org/10.5281/zenodo.3837305)
+- **License:** CC-BY 4.0
+- **Files:** `codiesp.zip` (11,239,591 bytes, md5 `0642277ab2e7234f7053316b57c5e28c`)
+- **Authors:** A. Miranda-Escalada, A. Gonzalez-Agirre, M. Krallinger. Cite: *Overview of automatic
+  clinical coding: annotations, guidelines, and solutions for non-English clinical cases at CodiEsp
+  track of CLEF eHealth 2020*, CLEF Working Notes, 2020.
+- **Download:** `python scripts/download_codiesp.py` (saved to `data/raw/codiesp/`, not committed).
+- **Prepare:** `python scripts/prepare_codiesp.py` writes `data/processed/codiesp/{train,dev,test}.jsonl`;
+  then `python scripts/eda_codiesp.py` writes the report. `load_codiesp("test")` is locked unless
+  `allow_test=True`.
+- **Reports:** [exploratory data analysis](reports/m1_codiesp_eda.md) (quotes short snippets of the
+  corpus).
 
 ## Results
 

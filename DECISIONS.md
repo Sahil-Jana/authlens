@@ -15,3 +15,19 @@ Copy the template below for each new entry.
 
 **Revisit if:**
 ```
+
+## 2026-12-14 — M0: hosted free-tier LLMs, Python 3.11 (draft — Sahil to review)
+
+- **Context:** The laptop has 8 GB RAM and no GPU; LLM work must cost nothing and be rerunnable.
+- **Options considered:** Local models with Ollama; hosted free tiers (Gemini, Groq).
+- **Choice:** Gemini + Groq free tiers, every LLM call cached on disk; Python pinned to 3.11.
+- **Why:** Too little RAM for Ollama. Caching makes reruns free and reproducible. 3.11 keeps laptop, CI, Kaggle and Docker the same.
+- **Revisit if:** We handle real patient data (PHI must not go to free tiers), or Kaggle leaves 3.11.
+
+## 2026-12-14 — M1a: official CodiEsp split, test locked (draft — Sahil to review)
+
+- **Context:** CodiEsp v1.4 has 500/250/250 cases. On dev, 18% of diagnosis and 23% of procedure codes (by occurrence) never appear in train.
+- **Options considered:** Official split; our own resplit.
+- **Choice:** Official split. Develop on dev; test loads only with `allow_test=True`.
+- **Why:** Comparable with published results, no tuning on test. A method limited to train codes would miss those unseen ones, so we need the full ICD-10 code list.
+- **Revisit if:** Leakage matters: no shared ids or near duplicates (>0.9), but some source articles span splits (15 train/dev, 21 train/test, 4 dev/test).

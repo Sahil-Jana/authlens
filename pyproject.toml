@@ -15,6 +15,7 @@ dependencies = [
     "pandas",
     "numpy",
     "scikit-learn",
+    "matplotlib",
     "tqdm",
     "google-genai",
     "groq",
