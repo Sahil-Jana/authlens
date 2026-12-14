@@ -42,3 +42,9 @@ Copy the template below for each new entry.
 
 - **Choice:** Use MTSamples only as demo inputs, never for training or evaluation.
 - **Why:** It has no labels, so it can't measure accuracy; keeping it out of training keeps the demo honest.
+
+## 2026-12-14 — M2a: non-LLM coding baselines (draft — Sahil to review)
+
+- **Choice:** Frequency (floor), TF-IDF + logistic regression (supervised, seen codes only), dictionary match (can predict unseen codes).
+- **Tuning:** 5-fold CV on train (B2 has no fitted model, so plain train); choosing on dev would inflate dev scores.
+- **CIs:** 95% bootstrap over documents: dev has only 250, so small F1 gaps may be noise.

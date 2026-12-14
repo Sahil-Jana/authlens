@@ -15,6 +15,7 @@ dependencies = [
     "pandas",
     "numpy",
     "scikit-learn",
+    "scipy",
     "matplotlib",
     "tqdm",
     "ir_datasets",

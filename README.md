@@ -35,6 +35,16 @@ Two tasks:
 - **Reports:** [exploratory data analysis](reports/m1_codiesp_eda.md) (quotes short snippets of the
   corpus).
 
+### ICD-10 code lists
+
+- **Source:** CMS [ICD-10 files](https://www.cms.gov/medicare/coding-billing/icd-10-codes):
+  `2018-ICD-10-Code-Descriptions.zip` (ICD-10-CM) and `2018-ICD-10-PCS-Order-File.zip`
+  (ICD-10-PCS), free to download.
+- **Release:** **FY2018** (discharges 2017-10-01 to 2018-09-30), because CodiEsp's valid-code lists
+  use the 2018 version of CIE-10.
+- **Run:** `python scripts/download_icd10.py` writes `data/processed/icd10/{cm,pcs}.parquet`.
+- **Report:** [coverage of CodiEsp gold codes](reports/m2a_icd10_coverage.md).
+
 ### TREC Clinical Trials 2021/2022
 
 - **Source:** [trec-cds.org](http://www.trec-cds.org/) (corpus, topics) and NIST (qrels), mostly
@@ -60,6 +70,10 @@ Two tasks:
 ## Results
 
 See [RESULTS.md](RESULTS.md).
+
+ICD-10 coding baselines: `python scripts/run_baselines.py`
+([report](reports/m2a_baselines.md),
+[check against the official CodiEsp scripts](reports/m2a_official_check.md)).
 
 ## Architecture
 
