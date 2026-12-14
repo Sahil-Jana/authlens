@@ -37,3 +37,8 @@ Copy the template below for each new entry.
 - **Choice:** All tuning on 2021; 2022 loads only with `allow_test=True`.
 - **Why:** The later year gives an unseen test set over the same corpus; no topic overlap (max cosine 0.34).
 - **Watch:** 2022 has fewer eligible labels (11% vs 16%), so thresholds tuned on 2021 may not transfer.
+
+## 2026-12-14 — M1c: MTSamples is demo-only (draft — Sahil to review)
+
+- **Choice:** Use MTSamples only as demo inputs, never for training or evaluation.
+- **Why:** It has no labels, so it can't measure accuracy; keeping it out of training keeps the demo honest.

@@ -18,6 +18,7 @@ dependencies = [
     "matplotlib",
     "tqdm",
     "ir_datasets",
+    "kagglehub",
     "pyarrow",
     "google-genai",
     "groq",

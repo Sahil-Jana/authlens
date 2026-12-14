@@ -15,7 +15,7 @@ Two tasks:
 |---|---|---|
 | CodiEsp | ICD-10 extraction and coding | CC-BY 4.0 |
 | TREC Clinical Trials 2021/2022 | Criteria matching | to verify in M1 |
-| MTSamples | Clinical text samples | to verify in M1 |
+| MTSamples | Public demo inputs only | CC0: Public Domain (as listed on Kaggle) |
 
 ### CodiEsp
 
@@ -42,6 +42,20 @@ Two tasks:
 - **Run:** `python scripts/download_trec.py`, `python scripts/prepare_trec.py`, then
   `python scripts/eda_trec.py`. `load_trec(2022)` is locked unless `allow_test=True`.
 - **Report:** [exploratory data analysis](reports/m1_trec_eda.md).
+
+### MTSamples
+
+- **Source:** Kaggle
+  [tboyle10/medicaltranscriptions](https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions),
+  scraped from [mtsamples.com](https://www.mtsamples.com).
+- **License:** Kaggle shows "CC0: Public Domain", set by the uploader. mtsamples.com itself says
+  sample reports may be printed, shared or linked for educational purposes, with credit to the
+  site, and that names and dates were changed or removed.
+- **Use:** inputs for the public demo only, never for training or evaluation.
+  [app/demo_notes.jsonl](app/demo_notes.jsonl) holds 30 of the sample reports.
+- **Run:** `python scripts/download_mtsamples.py`, `python scripts/prepare_mtsamples.py`, then
+  `python scripts/eda_mtsamples.py`.
+- **Report:** [exploratory data analysis](reports/m1_mtsamples_eda.md).
 
 ## Results
 
