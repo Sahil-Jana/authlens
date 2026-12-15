@@ -21,6 +21,16 @@ ARCHIVE_MD5 = "0642277ab2e7234f7053316b57c5e28c"
 MARKER_NAME = ".extracted"
 HEADERS = {"User-Agent": "authlens"}
 
+# Valid-code lists of the official evaluation script (not part of the Zenodo archive).
+CODES_URL = (
+    "https://raw.githubusercontent.com/TEMU-BSC/codiesp-evaluation-script/"
+    "976fc1119845d0cd252f1f1103c799c280f32a1d/codiesp_codes/"
+)
+CODE_LISTS = {
+    "codiesp-D_codes.tsv": "d6585341ee7c0e4e861da7e17955bd0b",
+    "codiesp-P_codes.tsv": "f4fe069973a4b8f92ea3f9b1aa2272df",
+}
+
 
 def md5sum(path: Path) -> str:
     digest = hashlib.md5()
@@ -57,7 +67,23 @@ def download(url: str, target: Path) -> None:
     partial.replace(target)
 
 
+def download_code_lists() -> bool:
+    folder = get_settings().paths.data_raw / "codiesp_codes"
+    folder.mkdir(parents=True, exist_ok=True)
+    for name, checksum in CODE_LISTS.items():
+        target = folder / name
+        if not (target.exists() and md5sum(target) == checksum):
+            print(f"Downloading {name} ...")
+            download(CODES_URL + name, target)
+        if md5sum(target) != checksum:
+            print(f"ERROR: checksum mismatch for {target}.")
+            return False
+    return True
+
+
 def main() -> int:
+    if not download_code_lists():
+        return 1
     target_dir = get_settings().paths.data_raw / "codiesp"
     marker = target_dir / MARKER_NAME
     if marker.exists() and marker.read_text(encoding="utf-8").strip() == ARCHIVE_MD5:

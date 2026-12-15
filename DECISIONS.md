@@ -54,3 +54,10 @@ Copy the template below for each new entry.
 - **Choice:** BM25 (bm25s) over all 375k trials, then cross-encoder rerank of the top-50.
 - **Why:** Embedding 375k trials on an 8 GB CPU laptop is slow and heavy; BM25 index builds in 43 s (266 MB). Retrieve-then-rerank is the standard design.
 - **Result:** MedCPT lifts NDCG@10 0.381 → 0.447 (p=0.001); general MiniLM hurts (0.329). Recall@100 stays 0.178, so BM25 recall caps the pipeline.
+
+## 2026-12-15 — M2b: prompted LLM coding baseline (draft — Sahil to review)
+
+- **Choice:** Prompt `coding-v1` at temperature 0; invalid codes (not in CMS or CodiEsp lists) dropped; dx 7th character remapped. Gemini on full dev in EN and ES; Groq EN on a fixed 100-doc subset (daily token quota).
+- **Result:** Gemini beats B1/B2 on dx (F1 0.40-0.43 vs 0.27) and predicts unseen codes, but loses badly on px (0.08-0.09 vs B1 0.287). Groq gpt-oss-20b is much weaker (dx 0.174; 31% invalid codes).
+- **Language:** Spanish notes help dx slightly (+0.024, p=0.010) and not px (n.s.); only one model tested.
+- **Revisit if:** px stays this weak; try a retrieval-constrained candidate list.

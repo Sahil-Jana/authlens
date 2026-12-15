@@ -45,10 +45,19 @@ class Models(_StrictModel):
     groq: str
 
 
+class ProviderLimits(_StrictModel):
+    rpm: float
+    tpm: int | None = None
+    max_output_tokens: int = 4096
+    reasoning_effort: str | None = None  # Groq reasoning models
+    thinking_level: str | None = None  # Gemini
+
+
 class Settings(_StrictModel):
     seed: int
     paths: Paths
     models: Models
+    llm: dict[str, ProviderLimits] = {}
     api_keys: dict[str, SecretStr]
 
     def has_key(self, name: str) -> bool:
