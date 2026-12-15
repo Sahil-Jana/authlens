@@ -1,2 +1,2 @@
+streamlit>=1.40
 authlens @ git+https://github.com/Sahil-Jana/authlens.git
-gradio>=5

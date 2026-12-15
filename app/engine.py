@@ -1,4 +1,4 @@
-"""Demo engine: runs the authlens CODING_V1 and ELIGIBILITY_V1 pipelines for the Space.
+"""Demo engine: runs the authlens CODING_V1 and ELIGIBILITY_V1 pipelines for the demo app.
 
 Self-contained apart from the installed `authlens` package: code lists come from the bundled
 icd10.json.gz, not from the data/ folder, and settings are built here, not read from YAML.

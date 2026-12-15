@@ -27,3 +27,7 @@ mlruns/
 *.safetensors
 *.bin
 *.gguf
+
+# Streamlit secrets
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml

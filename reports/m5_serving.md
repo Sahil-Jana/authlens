@@ -1,6 +1,6 @@
 # M5: serving the demo
 
-Gradio app on Hugging Face Spaces (CPU basic). Demo notes and 3 criteria examples are
+Streamlit app on Streamlit Community Cloud (Hugging Face Spaces was dropped: free Gradio Spaces need PRO). Demo notes and 3 criteria examples are
 precomputed (`app/precomputed/`); only pasted text calls Gemini live.
 
 ## Latency (coding, 30 precomputed demo notes, gemini-3.5-flash-lite)

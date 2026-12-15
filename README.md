@@ -117,8 +117,8 @@ Design decisions are logged in [DECISIONS.md](DECISIONS.md).
 
 ## Live demo
 
-Research demo on Hugging Face Spaces: **SPACE_URL_PLACEHOLDER** (not for clinical use; do not paste real patient data).
-Code is in [app/](app/); outputs for the demo notes are precomputed. Latency and cost: [reports/m5_serving.md](reports/m5_serving.md).
+Research demo (Streamlit Community Cloud): **URL to be added after deploy** (not for clinical use; do not paste real patient data).
+Code is in [app/](app/) (`streamlit run app/streamlit_app.py`); outputs for the demo notes are precomputed. Latency and cost: [reports/m5_serving.md](reports/m5_serving.md).
 
 ### Screenshots
 
