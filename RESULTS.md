@@ -1,5 +1,7 @@
 # Results
 
+Rows marked **TEST (held-out)** come from the one-shot M6 run (configs frozen in reports/m6_test_plan.md). All other rows are dev.
+
 | ID | Milestone | Task | Setup | Split | Metric | Value | Notes |
 |----|-----------|------|-------|-------|--------|-------|-------|
 | M2a-B0-dx | M2a | ICD-10 dx coding | B0 frequency | CodiEsp dev | micro F1 / MAP | 0.123 / 0.083 | trained on train; official MAP definition |
@@ -24,3 +26,12 @@
 | M3b-evidence | M3b | Evidence faithfulness | eligibility-v1 | TREC CT 2021, 120 pairs | quotes exact / fuzzy | 96.8% / 98.5% | 475 quotes; 0 parse failures; 49.1% of criteria and 93.3% of pairs have insufficient_evidence |
 | M5-latency | M5 | Serving | Gemini flash-lite coding, 30 demo notes | MTSamples demo | latency p50 / p95 | 2.82 s / 5.06 s | original API call; demo notes served precomputed |
 | M5-cost | M5 | Serving | Same, paid tier ($0.30 in / $2.50 out per 1M tokens) | MTSamples demo | cost per note | $0.00169 | avg 1,585 in / 484 out tokens; see reports/m5_serving.md |
+| M6-test-B2-dx | M6 | ICD-10 dx coding | B2 dictionary | **CodiEsp TEST (held-out)** | micro F1 / MAP | 0.274 / 0.157 | CI [0.258, 0.289]; fit on train |
+| M6-test-B2-px | M6 | ICD-10 px coding | B2 dictionary | **CodiEsp TEST (held-out)** | micro F1 / MAP | 0.022 / 0.012 | CI [0.012, 0.034]; 4-char F1 0.049 |
+| M6-test-B1-dx | M6 | ICD-10 dx coding | B1 TF-IDF + LogReg | **CodiEsp TEST (held-out)** | micro F1 / MAP | 0.287 / 0.243 | CI [0.269, 0.303] |
+| M6-test-B1-px | M6 | ICD-10 px coding | B1 TF-IDF + LogReg | **CodiEsp TEST (held-out)** | micro F1 / MAP | 0.334 / 0.297 | CI [0.301, 0.364]; 4-char F1 0.354 |
+| M6-test-gemini-es-dx | M6 | ICD-10 dx coding | Gemini flash-lite, ES, coding-v1 | **CodiEsp TEST (held-out)** | micro F1 / MAP | 0.446 / 0.285 | CI [0.425, 0.466]; last 119 notes via a second API key, same config |
+| M6-test-gemini-es-px | M6 | ICD-10 px coding | Gemini flash-lite, ES | **CodiEsp TEST (held-out)** | micro F1 / MAP | 0.102 / 0.075 | CI [0.082, 0.124]; 4-char F1 0.217 |
+| M6-test-hybrid | M6 | ICD-10 coding | HYBRID: Gemini-ES dx + B1 px | **CodiEsp TEST (held-out)** | dx F1 / px F1 | 0.446 / 0.334 | dev (computed from existing predictions): 0.428 / 0.287 |
+| M6-test-R0 | M6 | Trial retrieval | R0 BM25 | **TREC CT 2022 TEST (held-out)** | NDCG@10 / P@10 elig | 0.327 / 0.222 | CI [0.253, 0.401]; judged@10 77.4%; Recall@100 0.184 |
+| M6-test-R2 | M6 | Trial retrieval | R2 BM25 top-50 -> MedCPT | **TREC CT 2022 TEST (held-out)** | NDCG@10 / P@10 elig | 0.479 / 0.352 | CI [0.397, 0.562]; judged@10 84.4%; no paired test run |
