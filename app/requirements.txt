@@ -1,0 +1,2 @@
+authlens @ git+https://github.com/Sahil-Jana/authlens.git
+gradio>=5

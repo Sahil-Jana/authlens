@@ -68,3 +68,11 @@ Copy the template below for each new entry.
 - **Why:** The model's own "overall" (D1) excluded 34 pairs where no criterion failed (it penalised missing info); the rule is auditable, tunable and each denial points at a quote.
 - **Trade-off:** D2 acc 0.675 (recall 0.667) vs D3 0.642 (recall 0.967, 41 false denials); with 93% of pairs having an insufficient criterion, D3 should be "request documentation", not a denial.
 - **Caveat:** n=120, CIs overlap; several errors look like questionable gold labels.
+
+## 2026-12-15 — M5: Gradio demo on HF Spaces, precomputed outputs (draft — Sahil to review)
+
+- **Choice:** Gradio Space (no Docker, no FastAPI). Demo notes and 3 criteria examples are precomputed; only pasted text calls Gemini live (5 per session, 300 per day, separate demo key).
+- **Why:** Instant, free to browse, and the key cannot be drained. The Space installs `authlens` from GitHub and bundles a compact CMS ICD-10 file, not the data folder.
+- **UI rule:** never "Denied": a failed criterion shows "Likely not met — route to reviewer"; any insufficient_evidence criterion sets "Needs human review".
+- **Revisit if:** the demo key hits its quota often, or someone needs a real API.
+

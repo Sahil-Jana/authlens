@@ -22,3 +22,5 @@
 | M3b-D2 | M3b | Eligibility | Same outputs, rule: insufficient_evidence passes | TREC CT 2021, 120 pairs | accuracy / F1 (excl) | 0.675 / 0.672 | CI [0.592, 0.758]; recall 0.667, precision 0.678 |
 | M3b-D3 | M3b | Eligibility | Same outputs, strict: insufficient inclusion fails | TREC CT 2021, 120 pairs | accuracy / F1 (excl) | 0.642 / 0.730 | CI [0.558, 0.725]; recall 0.967, precision 0.586 |
 | M3b-evidence | M3b | Evidence faithfulness | eligibility-v1 | TREC CT 2021, 120 pairs | quotes exact / fuzzy | 96.8% / 98.5% | 475 quotes; 0 parse failures; 49.1% of criteria and 93.3% of pairs have insufficient_evidence |
+| M5-latency | M5 | Serving | Gemini flash-lite coding, 30 demo notes | MTSamples demo | latency p50 / p95 | 2.82 s / 5.06 s | original API call; demo notes served precomputed |
+| M5-cost | M5 | Serving | Same, paid tier ($0.30 in / $2.50 out per 1M tokens) | MTSamples demo | cost per note | $0.00169 | avg 1,585 in / 484 out tokens; see reports/m5_serving.md |

@@ -1,0 +1,23 @@
+[
+  {
+    "id": "lumbar-fusion",
+    "title": "Spine surgery policy (sample) · note mts-0652",
+    "note_id": "mts-0652",
+    "label": "ILLUSTRATIVE SAMPLE POLICY written for this demo. It is not a real payer or hospital policy.",
+    "criteria": "Inclusion criteria:\n1. Radiculopathy or neurogenic symptoms in a leg, documented in the note.\n2. Imaging (MRI or CT) shows nerve root compression or stenosis at the level to be treated.\n3. At least 6 weeks of conservative treatment (physical therapy, medication or injections) documented.\n4. The surgeon documents informed consent and the surgical plan.\nExclusion criteria:\n5. Active infection at the surgical site.\n6. Current smoker."
+  },
+  {
+    "id": "sclc-trial",
+    "title": "Lung cancer trial (sample) · note mts-1355",
+    "note_id": "mts-1355",
+    "label": "ILLUSTRATIVE SAMPLE TRIAL CRITERIA written for this demo. It is not a real trial.",
+    "criteria": "Inclusion criteria:\n1. Histologically confirmed small cell lung cancer.\n2. Extensive-stage disease.\n3. Age 18 years or older.\n4. Currently receiving or has completed first-line platinum-based chemotherapy.\n5. ECOG performance status of 0 or 1.\nExclusion criteria:\n6. Known brain metastases.\n7. Prior treatment with an immune checkpoint inhibitor.\n8. Known drug allergy to platinum agents."
+  },
+  {
+    "id": "hallux-valgus",
+    "title": "Foot surgery policy (sample) · note mts-0561",
+    "note_id": "mts-0561",
+    "label": "ILLUSTRATIVE SAMPLE POLICY written for this demo. It is not a real payer or hospital policy.",
+    "criteria": "Inclusion criteria:\n1. Diagnosis of hallux valgus (bunion) deformity.\n2. Pain or functional limitation documented in the note.\n3. At least 3 months of conservative treatment (footwear changes, orthotics, padding or medication) documented.\n4. Radiographic measurements (e.g. hallux valgus or intermetatarsal angle) documented.\nExclusion criteria:\n5. Peripheral vascular disease.\n6. Active foot infection."
+  }
+]
