@@ -36,18 +36,24 @@ def main() -> None:
     ]
     out = APP / "precomputed"
     out.mkdir(exist_ok=True)
+    only = set(sys.argv[1:])  # criteria example ids to redo; empty = everything
     coding = {}
-    for number, note in enumerate(notes, start=1):
+    if only:
+        coding = json.loads((out / "coding.json").read_text("utf-8"))
+    for number, note in enumerate([] if only else notes, start=1):
         try:
             coding[note["note_id"]] = engine.code_note(client, note["text"], lookup)
         except LLMError as error:
             sys.exit(f"stopped at note {number}: {str(error)[:300]}")
         print(f"coding {number}/{len(notes)}", flush=True)
-    (out / "coding.json").write_text(json.dumps(coding, ensure_ascii=False), encoding="utf-8")
+    if not only:
+        (out / "coding.json").write_text(json.dumps(coding, ensure_ascii=False), encoding="utf-8")
 
     by_id = {n["note_id"]: n for n in notes}
-    criteria = {}
+    criteria = json.loads((out / "criteria.json").read_text("utf-8")) if only else {}
     for example in json.loads((APP / "criteria_examples.json").read_text("utf-8")):
+        if only and example["id"] not in only:
+            continue
         text = by_id[example["note_id"]]["text"]
         criteria[example["id"]] = engine.check_criteria(client, text, example["criteria"])
         print("criteria", example["id"], flush=True)

@@ -119,8 +119,12 @@ def coding_tab():
     )
     st.selectbox("Demo note", [CUSTOM, *NOTE_CHOICES], key="note_pick", on_change=fill_note)
     text = st.text_area("Note text", key="note_text", height=240)
-    if not st.button("Extract codes", type="primary", key="code_go"):
-        return
+    if st.button("Extract codes", type="primary", key="code_go"):
+        run_coding(text)
+    show_coding(st.session_state.get("code_out"))
+
+
+def run_coding(text: str):
     note_id = NOTE_CHOICES.get(st.session_state.note_pick)
     if note_id and NOTES[note_id]["text"].strip() == text.strip():
         result = CODING[note_id]
@@ -131,14 +135,25 @@ def coding_tab():
     else:
         blocked = live_gate(text)
         if blocked:
-            st.warning(blocked)
+            st.session_state.code_out = {"warning": blocked}
             return
         with st.spinner("Calling Gemini…"):
             result, seconds = run_live(lambda c, t: engine.code_note(c, t, lookup()), text)
         if result is None:
+            st.session_state.code_out = None
             return
         status = live_status(seconds, result)
-    st.info(status)
+    st.session_state.code_out = {"result": result, "status": status, "text": text}
+
+
+def show_coding(out: dict | None):
+    if not out:
+        return
+    if "warning" in out:
+        st.warning(out["warning"])
+        return
+    result = out["result"]
+    st.info(out["status"])
     st.dataframe(
         pd.DataFrame(engine.coding_table(result), columns=CODING_COLUMNS),
         hide_index=True,
@@ -147,7 +162,7 @@ def coding_tab():
     st.markdown(engine.dropped_text(result))
     st.markdown("**Note with evidence highlighted**")
     quotes = [(c["evidence"], c["code"]) for c in result["codes"] if c["evidence_found"]]
-    st.markdown(engine.highlight(text, quotes), unsafe_allow_html=True)
+    st.markdown(engine.highlight(out["text"], quotes), unsafe_allow_html=True)
 
 
 def criteria_tab():
@@ -162,8 +177,12 @@ def criteria_tab():
         st.caption(example["label"])
     note = st.text_area("Note text", key="crit_note", height=200)
     criteria = st.text_area("Criteria (one per line)", key="crit_text", height=200)
-    if not st.button("Check criteria", type="primary", key="crit_go"):
-        return
+    if st.button("Check criteria", type="primary", key="crit_go"):
+        run_criteria(example, note, criteria)
+    show_criteria(st.session_state.get("crit_out"))
+
+
+def run_criteria(example: dict | None, note: str, criteria: str):
     same = (
         example
         and NOTES[example["note_id"]]["text"].strip() == note.strip()
@@ -178,17 +197,27 @@ def criteria_tab():
     else:
         blocked = live_gate(note) or (None if criteria.strip() else "Please enter criteria.")
         if blocked:
-            st.warning(blocked)
+            st.session_state.crit_out = {"warning": blocked}
             return
         with st.spinner("Calling Gemini…"):
             result, seconds = run_live(engine.check_criteria, note, criteria)
         if result is None:
+            st.session_state.crit_out = None
             return
         status = live_status(seconds, result)
-    st.info(status)
-    st.markdown(engine.decision_text(result))
+    st.session_state.crit_out = {"result": result, "status": status}
+
+
+def show_criteria(out: dict | None):
+    if not out:
+        return
+    if "warning" in out:
+        st.warning(out["warning"])
+        return
+    st.info(out["status"])
+    st.markdown(engine.decision_text(out["result"]))
     st.dataframe(
-        pd.DataFrame(engine.criteria_table(result), columns=CRITERIA_COLUMNS),
+        pd.DataFrame(engine.criteria_table(out["result"]), columns=CRITERIA_COLUMNS),
         hide_index=True,
         width="stretch",
     )

@@ -11,7 +11,7 @@ Model call latency (original API call, includes up to one retry), seconds.
 |-----|-----|-----|-----|
 | 2.82 | 5.06 | 1.69 | 8.22 |
 
-Criteria check (3 examples): 2.2-4.7 s.
+Criteria check (3 examples): 2.2-7.5 s.
 Precomputed notes are served instantly (no API call).
 
 ## Cost per note on the paid tier
@@ -25,7 +25,7 @@ verbatim); the figures match four independent price aggregators.
 | Task | Avg input tokens | Avg output tokens | Cost per note |
 |------|------------------|-------------------|---------------|
 | Coding (30 notes) | 1,585 | 484 | **$0.00169** (max $0.00394) |
-| Criteria check (3 examples) | 1,298 | 446 | $0.00151 |
+| Criteria check (3 examples) | 1,299 | 462 | $0.00155 |
 
 About $1.69 per 1,000 notes for coding. Batch pricing would halve it.
 

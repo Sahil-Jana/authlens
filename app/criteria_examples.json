@@ -18,6 +18,6 @@
     "title": "Foot surgery policy (sample) · note mts-0561",
     "note_id": "mts-0561",
     "label": "ILLUSTRATIVE SAMPLE POLICY written for this demo. It is not a real payer or hospital policy.",
-    "criteria": "Inclusion criteria:\n1. Diagnosis of hallux valgus (bunion) deformity.\n2. Pain or functional limitation documented in the note.\n3. At least 3 months of conservative treatment (footwear changes, orthotics, padding or medication) documented.\n4. Radiographic measurements (e.g. hallux valgus or intermetatarsal angle) documented.\nExclusion criteria:\n5. Peripheral vascular disease.\n6. Active foot infection."
+    "criteria": "Inclusion criteria:\n1. Diagnosis of hallux valgus (bunion) deformity.\n2. The right foot is the operative side.\n3. The procedure is performed under general anesthesia.\n4. At least 3 months of conservative treatment (footwear changes, orthotics, padding or medication) documented.\n5. Radiographic measurements (e.g. hallux valgus or intermetatarsal angle) documented.\nExclusion criteria:\n6. Active foot infection."
   }
 ]
