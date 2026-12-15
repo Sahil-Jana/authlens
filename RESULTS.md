@@ -17,3 +17,8 @@
 | M2b-gemini-es-px | M2b | ICD-10 px coding | Gemini flash-lite, ES | CodiEsp dev | micro F1 / MAP | 0.082 / 0.059 | ES-EN -0.020, p=0.100 (n.s.) |
 | M2b-groq-en-dx | M2b | ICD-10 dx coding | Groq gpt-oss-20b, EN | CodiEsp dev, 100-doc subset | micro F1 / MAP | 0.174 / 0.080 | 31% invalid codes; Gemini EN on same docs 0.401 |
 | M2b-groq-en-px | M2b | ICD-10 px coding | Groq gpt-oss-20b, EN | CodiEsp dev, 100-doc subset | micro F1 / MAP | 0.009 / 0.005 | 61% invalid px codes |
+| M3b-base | M3b | Eligibility (excluded vs eligible) | Always predict eligible | TREC CT 2021, 120 pairs | accuracy / bal. acc | 0.500 / 0.500 | CI [0.408, 0.592]; 60 eligible + 60 excluded |
+| M3b-D1 | M3b | Eligibility | Gemini flash-lite, eligibility-v1, model's own overall | TREC CT 2021, 120 pairs | accuracy / F1 (excl) | 0.658 / 0.732 | CI [0.575, 0.742]; recall 0.933, precision 0.602 |
+| M3b-D2 | M3b | Eligibility | Same outputs, rule: insufficient_evidence passes | TREC CT 2021, 120 pairs | accuracy / F1 (excl) | 0.675 / 0.672 | CI [0.592, 0.758]; recall 0.667, precision 0.678 |
+| M3b-D3 | M3b | Eligibility | Same outputs, strict: insufficient inclusion fails | TREC CT 2021, 120 pairs | accuracy / F1 (excl) | 0.642 / 0.730 | CI [0.558, 0.725]; recall 0.967, precision 0.586 |
+| M3b-evidence | M3b | Evidence faithfulness | eligibility-v1 | TREC CT 2021, 120 pairs | quotes exact / fuzzy | 96.8% / 98.5% | 475 quotes; 0 parse failures; 49.1% of criteria and 93.3% of pairs have insufficient_evidence |

@@ -61,3 +61,10 @@ Copy the template below for each new entry.
 - **Result:** Gemini beats B1/B2 on dx (F1 0.40-0.43 vs 0.27) and predicts unseen codes, but loses badly on px (0.08-0.09 vs B1 0.287). Groq gpt-oss-20b is much weaker (dx 0.174; 31% invalid codes).
 - **Language:** Spanish notes help dx slightly (+0.024, p=0.010) and not px (n.s.); only one model tested.
 - **Revisit if:** px stays this weak; try a retrieval-constrained candidate list.
+
+## 2026-12-15 — M3b: criterion-level verdicts + deterministic aggregation (draft — Sahil to review)
+
+- **Choice:** The LLM judges each criterion (met / not_met / insufficient_evidence, with a verbatim quote); a fixed rule (D2) makes the decision. We pick D2 as the default policy.
+- **Why:** The model's own "overall" (D1) excluded 34 pairs where no criterion failed (it penalised missing info); the rule is auditable, tunable and each denial points at a quote.
+- **Trade-off:** D2 acc 0.675 (recall 0.667) vs D3 0.642 (recall 0.967, 41 false denials); with 93% of pairs having an insufficient criterion, D3 should be "request documentation", not a denial.
+- **Caveat:** n=120, CIs overlap; several errors look like questionable gold labels.
