@@ -48,3 +48,9 @@ Copy the template below for each new entry.
 - **Choice:** Frequency (floor), TF-IDF + logistic regression (supervised, seen codes only), dictionary match (can predict unseen codes).
 - **Tuning:** 5-fold CV on train (B2 has no fitted model, so plain train); choosing on dev would inflate dev scores.
 - **CIs:** 95% bootstrap over documents: dev has only 250, so small F1 gaps may be noise.
+
+## 2026-12-15 — M3a: BM25 on full corpus, rerank top-50 (draft — Sahil to review)
+
+- **Choice:** BM25 (bm25s) over all 375k trials, then cross-encoder rerank of the top-50.
+- **Why:** Embedding 375k trials on an 8 GB CPU laptop is slow and heavy; BM25 index builds in 43 s (266 MB). Retrieve-then-rerank is the standard design.
+- **Result:** MedCPT lifts NDCG@10 0.381 → 0.447 (p=0.001); general MiniLM hurts (0.329). Recall@100 stays 0.178, so BM25 recall caps the pipeline.

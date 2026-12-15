@@ -28,6 +28,7 @@ dependencies = [
 
 [project.optional-dependencies]
 dev = ["pytest", "ruff"]
+retrieval = ["bm25s", "PyStemmer", "torch", "transformers"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
