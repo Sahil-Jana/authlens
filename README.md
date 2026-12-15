@@ -1,125 +1,123 @@
-# authlens
+# authlens: clinical document intelligence for prior authorization
 
-Clinical Document Intelligence for Prior Authorization.
+Turns clinical notes into **validated ICD-10 codes with evidence**, and matches patients to **trial eligibility criteria** with a quote for every verdict. Uncertain cases go to a human reviewer; nothing is auto-denied.
 
-## Overview
+**Live demo: https://applens.streamlit.app/** (research demo, not for clinical use; do not paste real patient data)
 
-Two tasks:
+## What it does
 
-1. **ICD-10 extraction and coding** on CodiEsp.
-2. **Criteria matching** on TREC Clinical Trials 2021/2022.
+1. **ICD-10 coding** (CodiEsp, Spanish clinical cases): an LLM proposes diagnosis/procedure codes with a supporting quote; every code is checked against the official code lists and every quote against the note.
+2. **Criteria matching** (TREC Clinical Trials 2021/2022): find candidate trials for a patient, then judge each eligibility criterion (met / not met / insufficient evidence) with a verbatim quote, and combine verdicts with a deterministic rule.
 
-## Datasets
-
-| Dataset | Used for | License |
-|---|---|---|
-| CodiEsp | ICD-10 extraction and coding | CC-BY 4.0 |
-| TREC Clinical Trials 2021/2022 | Criteria matching | to verify in M1 |
-| MTSamples | Public demo inputs only | CC0: Public Domain (as listed on Kaggle) |
-
-### CodiEsp
-
-- **Record:** [zenodo.org/records/3837305](https://zenodo.org/records/3837305), "CodiEsp corpus: gold
-  standard Spanish clinical cases coded in ICD10 (CIE10) - eHealth CLEF2020"
-- **Version:** 1.4 (2020-05-21), DOI
-  [10.5281/zenodo.3837305](https://doi.org/10.5281/zenodo.3837305)
-- **License:** CC-BY 4.0
-- **Files:** `codiesp.zip` (11,239,591 bytes, md5 `0642277ab2e7234f7053316b57c5e28c`)
-- **Authors:** A. Miranda-Escalada, A. Gonzalez-Agirre, M. Krallinger. Cite: *Overview of automatic
-  clinical coding: annotations, guidelines, and solutions for non-English clinical cases at CodiEsp
-  track of CLEF eHealth 2020*, CLEF Working Notes, 2020.
-- **Download:** `python scripts/download_codiesp.py` (saved to `data/raw/codiesp/`, not committed).
-- **Prepare:** `python scripts/prepare_codiesp.py` writes `data/processed/codiesp/{train,dev,test}.jsonl`;
-  then `python scripts/eda_codiesp.py` writes the report. `load_codiesp("test")` is locked unless
-  `allow_test=True`.
-- **Reports:** [exploratory data analysis](reports/m1_codiesp_eda.md) (quotes short snippets of the
-  corpus).
-
-### ICD-10 code lists
-
-- **Source:** CMS [ICD-10 files](https://www.cms.gov/medicare/coding-billing/icd-10-codes):
-  `2018-ICD-10-Code-Descriptions.zip` (ICD-10-CM) and `2018-ICD-10-PCS-Order-File.zip`
-  (ICD-10-PCS), free to download.
-- **Release:** **FY2018** (discharges 2017-10-01 to 2018-09-30), because CodiEsp's valid-code lists
-  use the 2018 version of CIE-10.
-- **Run:** `python scripts/download_icd10.py` writes `data/processed/icd10/{cm,pcs}.parquet`.
-- **Report:** [coverage of CodiEsp gold codes](reports/m2a_icd10_coverage.md).
-
-### TREC Clinical Trials 2021/2022
-
-- **Source:** [trec-cds.org](http://www.trec-cds.org/) (corpus, topics) and NIST (qrels), mostly
-  through [ir_datasets](https://ir-datasets.com/clinicaltrials.html). Download: 1.8 GB.
-- **Run:** `python scripts/download_trec.py`, `python scripts/prepare_trec.py`, then
-  `python scripts/eda_trec.py`. `load_trec(2022)` is locked unless `allow_test=True`.
-- **Report:** [exploratory data analysis](reports/m1_trec_eda.md).
-
-### MTSamples
-
-- **Source:** Kaggle
-  [tboyle10/medicaltranscriptions](https://www.kaggle.com/datasets/tboyle10/medicaltranscriptions),
-  scraped from [mtsamples.com](https://www.mtsamples.com).
-- **License:** Kaggle shows "CC0: Public Domain", set by the uploader. mtsamples.com itself says
-  sample reports may be printed, shared or linked for educational purposes, with credit to the
-  site, and that names and dates were changed or removed.
-- **Use:** inputs for the public demo only, never for training or evaluation.
-  [app/demo_notes.jsonl](app/demo_notes.jsonl) holds 30 of the sample reports.
-- **Run:** `python scripts/download_mtsamples.py`, `python scripts/prepare_mtsamples.py`, then
-  `python scripts/eda_mtsamples.py`.
-- **Report:** [exploratory data analysis](reports/m1_mtsamples_eda.md).
-
-## Results
-
-See [RESULTS.md](RESULTS.md).
-
-ICD-10 coding baselines: `python scripts/run_baselines.py`
-([report](reports/m2a_baselines.md),
-[check against the official CodiEsp scripts](reports/m2a_official_check.md)).
-
-## Architecture
-
-Coming in M6.
-
-## Setup
-
-Requires Python 3.11 or newer (CI runs 3.11). In PowerShell, from the repo root:
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-copy .env.example .env
-python scripts/check_env.py
+```mermaid
+flowchart LR
+  subgraph A[Coding]
+    N[Clinical note] --> E[LLM extraction]
+    E --> V[Code validation<br/>official code lists + quote check]
+    V --> C[ICD-10 codes + evidence]
+  end
+  subgraph B[Criteria matching]
+    P[Patient text] --> BM[BM25 over 375k trials]
+    BM --> RR[MedCPT rerank, top-50]
+    RR --> J[Criterion-level LLM judgment<br/>+ verbatim quote]
+    J --> R{Decision rule}
+    R -->|all criteria met| OK[Approve]
+    R -->|failed or insufficient evidence| H[Route to human reviewer]
+  end
 ```
 
-API keys go in `.env`, which is gitignored. Tests and CI run without any keys.
+## Headline results
+
+All tuning was done on dev; test numbers come from one run of configurations frozen beforehand ([plan](reports/m6_test_plan.md), [full report](reports/m6_final_test.md)). 95% CIs in brackets.
+
+**Held-out TEST** (CodiEsp test, 250 notes; TREC 2022, 50 topics)
+
+| System | Dx micro F1 [95% CI] | Px micro F1 [95% CI] | TREC 2022 NDCG@10 [95% CI] |
+|---|---|---|---|
+| Dictionary baseline | 0.274 [0.258, 0.289] | 0.022 [0.012, 0.034] | |
+| TF-IDF classifier baseline | 0.287 [0.269, 0.303] | **0.334** [0.301, 0.364] | |
+| BM25 baseline | | | 0.327 [0.253, 0.401] |
+| Gemini-ES (LLM) | **0.446** [0.425, 0.466] | 0.102 [0.082, 0.124] | |
+| BM25 + MedCPT rerank | | | **0.479** [0.397, 0.562] |
+| **HYBRID** (LLM dx + classifier px) | **0.446** | **0.334** | |
+
+**Dev** (CodiEsp dev, TREC 2021)
+
+| System | Dx micro F1 | Px micro F1 | NDCG@10 |
+|---|---|---|---|
+| TF-IDF classifier baseline | 0.267 | 0.287 | |
+| Gemini-ES (LLM) | 0.428 [0.401, 0.452] | 0.082 | |
+| HYBRID | 0.428 | 0.287 | |
+| BM25 baseline | | | 0.381 [0.322, 0.441] |
+| BM25 + MedCPT rerank | | | 0.447 [0.386, 0.508] |
+| Eligibility (120 pairs), rule D2 accuracy | 0.675 [0.592, 0.758] vs 0.500 always-eligible | | |
+
+Test results mirror dev: same ordering everywhere, nothing generalised worse. The last 119 LLM test notes used a second API key after the free-tier daily quota ran out (identical model and prompt; see the [report](reports/m6_final_test.md)).
+
+## Five findings
+
+1. **LLM beats classical baselines on diagnoses.** It reads the note and can predict codes never seen in training; F1 0.45 vs 0.29 on held-out test (0.43 vs 0.27 on dev). It also drops 16% of its own suggestions because they are not real codes, so validation is not optional.
+2. **Classical wins on procedures, so we use a hybrid.** A TF-IDF classifier gets procedure F1 0.33 on test (0.29 dev); the LLM gets 0.10 (0.08). The final system takes diagnoses from the LLM and procedures from the classifier.
+3. **Spanish originals beat machine-translated English** for diagnosis coding (F1 0.428 vs 0.402, p=0.01 on 250 notes). Translation noise costs accuracy.
+4. **A biomedical reranker helps; a general one hurts.** Reranking BM25's top-50 with MedCPT lifts NDCG@10 by 17% on dev (0.381 to 0.447, p=0.001; 0.327 to 0.479 on held-out 2022). A general-purpose MiniLM reranker is worse than no rerank (0.329).
+5. **The decision rule is a trade-off, and missing evidence is common.** Letting `insufficient_evidence` pass gives accuracy 0.675; failing on it catches almost every excluded patient (recall 0.97) but wrongly blocks 41 eligible ones. 93% of pairs have at least one insufficient-evidence criterion, so those cases mean "request documentation / human review", never denial.
+
+## Cost and latency
+
+Gemini flash-lite coding, paid-tier pricing: **about $1.69 per 1,000 notes** (1,585 input + 484 output tokens/note); latency **p50 2.8 s, p95 5.1 s** per note. Details: [reports/m5_serving.md](reports/m5_serving.md). Production design at 10k notes/day: [docs/system_design.md](docs/system_design.md).
+
+## Limitations
+
+- CodiEsp is Spanish text with English machine translations; translation noise affects the English runs and the classical baselines.
+- TREC patient descriptions are short, so many criteria cannot be judged (hence the insufficient-evidence rate).
+- TREC relevance labels are pooled judgments: unjudged trials count as not relevant (23% of top-10 on 2022 are unjudged for BM25), which understates systems that retrieve unjudged but good trials.
+- The eligibility study is small (120 pairs) and uses TREC 2021 only; CIs overlap and some "errors" look like questionable gold labels.
+- Free-tier models (Gemini flash-lite, Groq gpt-oss-20b) were used. They are rate-limited, occasionally overloaded (we hit 503 errors on the final run), and not acceptable for real PHI.
+- Research demo; no clinical validation.
+
+## Next steps
+
+- LoRA fine-tune of a small open model for coding (in progress), to get a self-hostable option and better procedure codes.
+- LLM query rewriting for the trial retriever: BM25 recall@100 is only 0.18 on both years and caps the whole pipeline.
+
+## Reproduce
+
+```powershell
+py -3.11 -m venv .venv; .\.venv\Scripts\Activate.ps1
+pip install -e ".[dev]"
+copy .env.example .env        # add GEMINI_API_KEY (and GROQ_API_KEY for the Groq run)
+python scripts/download_codiesp.py; python scripts/prepare_codiesp.py; python scripts/download_icd10.py
+python scripts/download_trec.py;    python scripts/prepare_trec.py
+python scripts/run_baselines.py                           # B0-B2 on dev
+python scripts/run_llm_coding.py --provider gemini --lang es   # LLM coding on dev
+python scripts/run_retrieval.py bm25; python scripts/run_retrieval.py rerank R2
+python scripts/run_eligibility.py                         # criterion-level judgment
+python scripts/run_final_test.py gemini|baselines|trec|report   # held-out test (once)
+pytest; ruff check .
+streamlit run app/streamlit_app.py
+```
+
+LLM calls are cached on disk, so reruns are free. Tests that need data skip when it is absent. Results: [RESULTS.md](RESULTS.md); decisions: [DECISIONS.md](DECISIONS.md).
+
+## Data credits and licenses
+
+- **CodiEsp** v1.4, Miranda-Escalada et al., CLEF eHealth 2020, [CC-BY 4.0](https://zenodo.org/records/3837305).
+- **TREC Clinical Trials 2021/2022** topics and relevance judgments from NIST/TREC; trial records from ClinicalTrials.gov (public). Check TREC's terms before redistributing.
+- **ICD-10-CM/PCS FY2018** code lists from CMS (free to use).
+- **MTSamples** via Kaggle (listed CC0), demo inputs only, never for training or evaluation.
+- **MedCPT** cross-encoder (NCBI) and `ms-marco-MiniLM` (sentence-transformers) for reranking.
+
+Dataset details and prep commands: [docs/data.md](docs/data.md).
 
 ## Repo layout
 
 ```
-src/authlens/     installable package
-  config.py       YAML config + .env, typed settings
-  data/           dataset loading and preparation
-  extraction/     ICD-10 extraction and coding
-  retrieval/      candidate retrieval
-  matching/       criteria matching
-  eval/           evaluation
-  serving/        serving layer
-configs/          YAML configuration
-data/             raw, interim, processed (gitignored)
-cache/            LLM response cache (gitignored)
-scripts/          command-line utilities
-notebooks/        exploration
-reports/figures/  generated figures
-tests/            pytest suite
+src/authlens/  data/ extraction/ retrieval/ matching/ eval/ llm/ serving/   the package
+app/           Streamlit demo (precomputed outputs for demo notes)
+scripts/       command-line entry points (download, prepare, run, report)
+configs/       default.yaml
+reports/       one markdown report per milestone, predictions/, figures/
+docs/          system_design.md, data.md
+tests/         pytest
+RESULTS.md  DECISIONS.md
 ```
-
-Design decisions are logged in [DECISIONS.md](DECISIONS.md).
-
-## Live demo
-
-Research demo (Streamlit Community Cloud): **URL to be added after deploy** (not for clinical use; do not paste real patient data).
-Code is in [app/](app/) (`streamlit run app/streamlit_app.py`); outputs for the demo notes are precomputed. Latency and cost: [reports/m5_serving.md](reports/m5_serving.md).
-
-### Screenshots
-
-_Screenshots to be added: Clinical coding tab, Criteria check tab._
