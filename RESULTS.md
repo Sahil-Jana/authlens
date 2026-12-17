@@ -35,3 +35,8 @@ Rows marked **TEST (held-out)** come from the one-shot M6 run (configs frozen in
 | M6-test-hybrid | M6 | ICD-10 coding | HYBRID: Gemini-ES dx + B1 px | **CodiEsp TEST (held-out)** | dx F1 / px F1 | 0.446 / 0.334 | dev (computed from existing predictions): 0.428 / 0.287 |
 | M6-test-R0 | M6 | Trial retrieval | R0 BM25 | **TREC CT 2022 TEST (held-out)** | NDCG@10 / P@10 elig | 0.327 / 0.222 | CI [0.253, 0.401]; judged@10 77.4%; Recall@100 0.184 |
 | M6-test-R2 | M6 | Trial retrieval | R2 BM25 top-50 -> MedCPT | **TREC CT 2022 TEST (held-out)** | NDCG@10 / P@10 elig | 0.479 / 0.352 | CI [0.397, 0.562]; judged@10 84.4%; no paired test run |
+| M4-base-zs | M4 | Eligibility (excluded vs eligible) | Qwen3-1.7B base, prompted (no fine-tuning) | **TREC CT 2022 TEST**, balanced 200 pairs | accuracy / F1 (excl) | 0.490 / 0.019 | CI [0.420, 0.560]; answers "eligible" 98% of the time |
+| M4-ft-200 | M4 | Eligibility | Qwen3-1.7B + QLoRA (4-bit, 1 epoch), T4 | **TREC CT 2022 TEST**, balanced 200 pairs | accuracy / F1 (excl) | 0.510 / 0.533 | CI [0.440, 0.580]; vs base p=0.75 |
+| M4-gemini-200 | M4 | Eligibility | Gemini flash-lite, eligibility-v1, D2 | **TREC CT 2022 TEST**, balanced 200 pairs | accuracy / F1 (excl) | 0.660 / 0.673 | CI [0.595, 0.725]; fine-tuned minus Gemini -0.150 [-0.235, -0.065], p<0.001 |
+| M4-ft-full | M4 | Eligibility | Qwen3-1.7B + QLoRA | **TREC CT 2022 TEST**, 6,975 pairs | accuracy / bal. acc | 0.567 / 0.576 | CI [0.555, 0.579] pairs, [0.525, 0.612] topics; always-eligible = 0.565; AUC 0.611 |
+| M4-cost | M4 | Cost / latency | Gemini API vs self-hosted T4 | 200-pair subset / full test | USD per 1,000 pairs; ms per pair | $2.18 vs $0.010; 2,000 vs 168 | T4 assumed $0.35/h at full utilisation; training 51.9 min |

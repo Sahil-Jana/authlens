@@ -1,0 +1,98 @@
+{
+ "subset200": {
+  "base_zeroshot": {
+   "accuracy": 0.49,
+   "balanced_accuracy": 0.49,
+   "f1": 0.019230769230769232,
+   "ci95": {
+    "accuracy": [
+     0.42,
+     0.56
+    ],
+    "balanced_accuracy": [
+     0.46906465819237314,
+     0.508851532869785
+    ],
+    "f1": [
+     0.0,
+     0.061224489795918366
+    ]
+   },
+   "predicted_excluded": 0.02
+  },
+  "finetuned": {
+   "accuracy": 0.51,
+   "balanced_accuracy": 0.51,
+   "f1": 0.5333333333333333,
+   "ci95": {
+    "accuracy": [
+     0.44,
+     0.58
+    ],
+    "balanced_accuracy": [
+     0.44,
+     0.579759824721968
+    ],
+    "f1": [
+     0.4479127798507463,
+     0.6106194690265486
+    ]
+   },
+   "predicted_excluded": 0.55,
+   "auc": 0.5209
+  },
+  "gemini_d2": {
+   "accuracy": 0.66,
+   "balanced_accuracy": 0.6599999999999999,
+   "f1": 0.6730769230769231,
+   "ci95": {
+    "accuracy": [
+     0.595,
+     0.725
+    ],
+    "balanced_accuracy": [
+     0.5942088045757834,
+     0.7247477782634032
+    ],
+    "f1": [
+     0.5957347847600197,
+     0.7431192660550459
+    ]
+   },
+   "predicted_excluded": 0.54
+  }
+ },
+ "paired_finetuned_minus_gemini_d2": {
+  "acc_diff": -0.15000000000000002,
+  "ci95": [
+   -0.23500000000000004,
+   -0.06499999999999995
+  ],
+  "p_two_sided": 0.0
+ },
+ "paired_finetuned_minus_base_zeroshot": {
+  "acc_diff": 0.020000000000000018,
+  "ci95": [
+   -0.08500000000000002,
+   0.12500000000000006
+  ],
+  "p_two_sided": 0.7528
+ },
+ "full_test": {
+  "n": 6975,
+  "excluded_share": 0.43526881720430105,
+  "auc": 0.6113493456369048
+ },
+ "cost_per_1000": {
+  "gemini_usd": 2.1798155,
+  "gemini_tokens_in_out_per_pair": [
+   785.76,
+   777.635
+  ],
+  "gemini_latency_s_mean": 1.9954800000000008,
+  "t4_usd_batched": 0.009929767675202284,
+  "t4_usd_batch1": 0.016354782570843385,
+  "t4_assumed_usd_per_hour": 0.35,
+  "train_cost_usd_at_t4_price": 0.30277697086003086
+ }
+}

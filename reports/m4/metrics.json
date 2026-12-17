@@ -1,0 +1,193 @@
+{
+ "smoke": false,
+ "model": "Qwen/Qwen3-1.7B",
+ "gpu": "Tesla T4",
+ "seed": 42,
+ "max_len": 768,
+ "versions": {
+  "torch": "2.11.0+cu130",
+  "transformers": "5.27.1"
+ },
+ "lora": {
+  "r": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "lr": 0.0002,
+  "effective_batch": 16,
+  "epochs": 1
+ },
+ "n_train": 5564,
+ "n_val": 436,
+ "train_seconds": 3114.277414560318,
+ "train_steps": 348,
+ "loss_first_last": [
+  [
+   5,
+   5.155891418457031
+  ],
+  [
+   345,
+   2.40560302734375
+  ]
+ ],
+ "val_evals": [
+  {
+   "eval_loss": 0.827210009098053,
+   "eval_accuracy": 0.45642201834862384,
+   "eval_balanced_accuracy": 0.5668349561245343,
+   "eval_f1_excluded": 0.511340206185567,
+   "eval_runtime": 71.4982,
+   "eval_samples_per_second": 6.098,
+   "eval_steps_per_second": 0.769,
+   "epoch": 0.2875629043853343,
+   "step": 100
+  },
+  {
+   "eval_loss": 0.7819309234619141,
+   "eval_accuracy": 0.4036697247706422,
+   "eval_balanced_accuracy": 0.5389590094963337,
+   "eval_f1_excluded": 0.5,
+   "eval_runtime": 71.3751,
+   "eval_samples_per_second": 6.109,
+   "eval_steps_per_second": 0.771,
+   "epoch": 0.5751258087706685,
+   "step": 200
+  },
+  {
+   "eval_loss": 0.7124002575874329,
+   "eval_accuracy": 0.5642201834862385,
+   "eval_balanced_accuracy": 0.6150258444524582,
+   "eval_f1_excluded": 0.5297029702970297,
+   "eval_runtime": 71.5194,
+   "eval_samples_per_second": 6.096,
+   "eval_steps_per_second": 0.769,
+   "epoch": 0.8626887131560029,
+   "step": 300
+  },
+  {
+   "eval_loss": 0.684245228767395,
+   "eval_accuracy": 0.5802752293577982,
+   "eval_balanced_accuracy": 0.6139319629763194,
+   "eval_f1_excluded": 0.5221932114882507,
+   "eval_runtime": 71.5382,
+   "eval_samples_per_second": 6.095,
+   "eval_steps_per_second": 0.769,
+   "epoch": 1.0,
+   "step": 348
+  }
+ ],
+ "base_zeroshot_prompted_subset200": {
+  "n": 200,
+  "accuracy": 0.49,
+  "balanced_accuracy": 0.49,
+  "f1_excluded": 0.019230769230769232,
+  "ci95_pairs": {
+   "accuracy": [
+    0.42,
+    0.56
+   ],
+   "balanced_accuracy": [
+    0.470873786407767,
+    0.5092147435897436
+   ],
+   "f1_excluded": [
+    0.0,
+    0.06315789473684211
+   ]
+  },
+  "ci95_topics": {
+   "accuracy": [
+    0.4,
+    0.5869565217391305
+   ],
+   "balanced_accuracy": [
+    0.4690721649484536,
+    0.5066711068589932
+   ],
+   "f1_excluded": [
+    0.0,
+    0.06
+   ]
+  },
+  "predicted_excluded_rate": 0.02
+ },
+ "base_zeroshot_note": "base model PROMPTED (next-token logits eligible vs excluded), not a classification head",
+ "finetuned_subset200": {
+  "n": 200,
+  "accuracy": 0.51,
+  "balanced_accuracy": 0.51,
+  "f1_excluded": 0.5333333333333333,
+  "ci95_pairs": {
+   "accuracy": [
+    0.44,
+    0.585
+   ],
+   "balanced_accuracy": [
+    0.43668595896856766,
+    0.5853135313531352
+   ],
+   "f1_excluded": [
+    0.4454713006845708,
+    0.6126274859765425
+   ]
+  },
+  "ci95_topics": {
+   "accuracy": [
+    0.43366978294207853,
+    0.5934065934065934
+   ],
+   "balanced_accuracy": [
+    0.4342511228238576,
+    0.5933285561207347
+   ],
+   "f1_excluded": [
+    0.4489491318915626,
+    0.6138636886944508
+   ]
+  },
+  "predicted_excluded_rate": 0.55
+ },
+ "finetuned_test2022_full": {
+  "n": 6975,
+  "accuracy": 0.5667383512544802,
+  "balanced_accuracy": 0.5760026671563477,
+  "f1_excluded": 0.5654299683635318,
+  "ci95_pairs": {
+   "accuracy": [
+    0.5554086021505376,
+    0.5786379928315413
+   ],
+   "balanced_accuracy": [
+    0.5646852346561143,
+    0.5878786066567593
+   ],
+   "f1_excluded": [
+    0.5516217430857333,
+    0.5792413862903811
+   ]
+  },
+  "ci95_topics": {
+   "accuracy": [
+    0.5252124315790466,
+    0.6121647980042388
+   ],
+   "balanced_accuracy": [
+    0.543210127177892,
+    0.6117833592323237
+   ],
+   "f1_excluded": [
+    0.4835330239403643,
+    0.6395728710347324
+   ]
+  },
+  "predicted_excluded_rate": 0.5617204301075269
+ },
+ "test_batched_seconds": 712.3899037837982,
+ "test_batched_pairs_per_sec": 9.790986597301396,
+ "latency_ms_per_pair_batch1": {
+  "mean": 168.22062072867482,
+  "median": 157.4312970005849,
+  "p95": 207.33532739986913,
+  "n": 199
+ }
+}

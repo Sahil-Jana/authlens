@@ -31,3 +31,6 @@ mlruns/
 # Streamlit secrets
 .streamlit/secrets.toml
 **/.streamlit/secrets.toml
+
+# Kaggle notebook outputs (LoRA adapter weights are not committed)
+/m4_outputs/

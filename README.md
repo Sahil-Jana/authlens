@@ -75,9 +75,13 @@ Gemini flash-lite coding, paid-tier pricing: **about $1.69 per 1,000 notes** (1,
 - Free-tier models (Gemini flash-lite, Groq gpt-oss-20b) were used. They are rate-limited, occasionally overloaded (we hit 503 errors on the final run), and not acceptable for real PHI.
 - Research demo; no clinical validation.
 
+## Fine-tuning
+
+A Qwen3-1.7B QLoRA classifier (trained on Kaggle, T4, 52 min) was compared with prompted Gemini on TREC CT 2022 eligible/excluded pairs. It did not learn the task: 0.567 accuracy on all 6,975 pairs (always-eligible gets 0.565) and 0.510 vs Gemini's 0.660 on a balanced 200-pair subset (paired p<0.001). It is about 200x cheaper per pair ($0.01 vs $2.18 per 1,000) and 12x faster (168 ms vs 2 s), and can run on-prem, but gives no evidence quotes. Details: [reports/m4_finetune.md](reports/m4_finetune.md).
+
 ## Next steps
 
-- LoRA fine-tune of a small open model for coding (in progress), to get a self-hostable option and better procedure codes.
+- Retry the eligibility fine-tune with more data/epochs or distilled Gemini criterion verdicts (see Fine-tuning), and a LoRA model for procedure coding.
 - LLM query rewriting for the trial retriever: BM25 recall@100 is only 0.18 on both years and caps the whole pipeline.
 
 ## Reproduce

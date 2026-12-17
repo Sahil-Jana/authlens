@@ -66,3 +66,10 @@ One entry per decision, in the order made. Format: date, title, then context / c
 - **Why:** Prevents tuning on test; the hybrid follows directly from the dev result that the LLM wins dx and the classifier wins px.
 - **Incident:** The Gemini test run hit repeated 503 "high demand" errors (not quota). The free-tier daily quota then ended the run at 131/250; the last 119 notes used a second key/project (same model and prompt, no config change), resumed from cache.
 - **Not done:** Eligibility judgment was not rerun on 2022 (dev-only study, 120 pairs).
+
+## 2026-12-17 - M4: QLoRA eligibility fine-tune did not beat prompting
+
+- **Choice:** Qwen3-1.7B (Apache-2.0), 4-bit QLoRA sequence classifier on 2021 pairs (val by topic), tested once on 2022 against prompted Gemini D2 on a balanced 200-pair subset. Training ran on Kaggle (T4, 52 min).
+- **Result:** fine-tuned 0.510 vs Gemini 0.660 on the subset (paired diff -0.150, p<0.001); full 2022 test 0.567, equal to always-eligible (0.565), AUC 0.61. Validation loss ended above a constant predictor. The base model prompted was also near chance.
+- **Why it still matters:** self-hosted is about 200x cheaper per pair ($0.01 vs $2.18 per 1,000) and 12x faster (168 ms vs 2 s), but it gives no per-criterion evidence and is not accurate enough to use.
+- **Decision:** keep prompted Gemini D2 as the eligibility method. No retuning on 2022. **Revisit if:** more data/epochs, a larger model, or distilling Gemini's criterion verdicts is tried (on 2021 dev only).
