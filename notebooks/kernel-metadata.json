@@ -1,0 +1,16 @@
+{
+  "id": "shiljana/m4-qlora-eligibility",
+  "title": "m4-qlora-eligibility",
+  "code_file": "m4_qlora_eligibility.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": "true",
+  "enable_gpu": "true",
+  "enable_internet": "true",
+  "dataset_sources": [
+    "shiljana/authlens-m4-eligibility"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}
