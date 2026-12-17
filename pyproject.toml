@@ -37,6 +37,8 @@ where = ["src"]
 line-length = 100
 target-version = "py311"
 src = ["src", "tests", "scripts", "app"]
+# generated from notebooks/m4_qlora_eligibility.py (cell-style source, linted there)
+extend-exclude = ["notebooks/*.ipynb"]
 
 [tool.ruff.lint.per-file-ignores]
 "scripts/report_serving.py" = ["E501"]
